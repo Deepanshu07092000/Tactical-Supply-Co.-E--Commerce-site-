@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tactical Supply Co - Pistols</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/index.css}">
+</head>
+<body>
+	
+	<input type="hidden" id="isUserLoggedIn" th:value="${session.email != null ? 'true' : 'false'}"> 
+	
+	<nav class="navbar navbar-expand-xl tactical-navbar sticky-top">
+		<div class="container-fluid">
+	
+			<a class="brand-logo-container" th:href="@{/Gun_Armory}">
+				<i class="fa-solid fa-skull brand-logo-icon"></i>
+				<div class="brand-text">
+					TACTICAL
+					<span class="brand-subtext">SUPPLY CO.</span>
+				</div>
+			</a>
+	
+			<button class="navbar-toggler border-secondary" type="button" data-bs-toggle="collapse"
+				data-bs-target="#tacticalNavbarContent">
+				<i class="fa-solid fa-bars text-white"></i>
+			</button>
+	
+			<div class="collapse navbar-collapse" id="tacticalNavbarContent">
+				<ul class="navbar-nav mx-auto mb-2 mb-xl-0 align-items-xl-center">
+					<li class="nav-item"><a class="nav-link nav-category-link active" th:href="@{/Gun_Armory}">Assault
+							Rifles</a></li>
+					<li class="nav-item"><a class="nav-link nav-category-link" th:href="@{/Gun_Armory/Snipers}">Snipers</a>
+					</li>
+					<li class="nav-item"><a class="nav-link nav-category-link"
+							th:href="@{/Gun_Armory/Shotguns}">Shotguns</a></li>
+					<li class="nav-item"><a class="nav-link nav-category-link" th:href="@{/Gun_Armory/Machineguns}">Machine
+							Guns</a></li>
+					<li class="nav-item"><a class="nav-link nav-category-link"
+							th:href="@{/Gun_Armory/Sub-Machineguns}">Submachine Guns</a></li>
+					<li class="nav-item"><a class="nav-link nav-category-link" th:href="@{/Gun_Armory/Pistols}">Pistols</a>
+					</li>
+					<li class="nav-item"><a class="nav-link nav-category-link"
+							th:href="@{/Gun_Armory/Accessories}">Accessories</a></li>
+				</ul>
+	
+				<div class="d-flex flex-column flex-xl-row align-items-start align-items-xl-center gap-3">
+					<div class="search-box-container">
+						<input type="text" id="navbarSearchInput" class="search-input" placeholder="Search categories...">
+						<button class="search-icon-btn" id="navbarSearchBtn" type="button">
+							<i class="fa-solid fa-magnifying-glass"></i>
+						</button>
+					</div>
+	
+					<div class="position-relative">
+						<button class="cart-btn-container" id="navbarCartBtn" type="button">
+							<i class="fa-solid fa-cart-shopping"></i>
+							<span class="cart-badge" id="cartCount">0</span>
+						</button>
+	
+						<div id="tacticalCartDropdown" class="tactical-cart-dropdown d-none">
+							<div class="dropdown-header-title">OPERATOR CRATE CONTENTS</div>
+	
+							<div id="dropdownItemsContainer" class="dropdown-items-scroll">
+							</div>
+	
+							<div class="dropdown-summary-row">
+								<span>TOTAL VALUE:</span>
+								<span id="dropdownGrandTotal" class="text-warning">₹0.00</span>
+							</div>
+	
+							<div class="dropdown-actions-stack">
+								<button type="button" id="btnDropdownCheckout" class="btn btn-dropdown-action btn-checkout">
+									<i class="fa-solid fa-bolt me-2"></i>PROCEED TO CHECKOUT
+								</button>
+								<button type="button" id="btnDropdownClear" class="btn btn-dropdown-action btn-clear-crate">
+									<i class="fa-solid fa-trash-can me-2"></i>CLEAR ENTIRE CRATE
+								</button>
+								<button type="button" id="btnDropdownLogout"
+									class="btn btn-dropdown-action btn-operator-logout">
+									<i class="fa-solid fa-power-off me-2"></i>DISCONNECT OPERATOR
+								</button>
+							</div>
+						</div>
+					</div>
+	
+					<div id="navbarUserAvatar"
+						class="d-none align-items-center justify-content-center operator-avatar-circle"
+						th:attr="data-fullname=${session.fullName}">
+						<span id="avatarInitialsText">--</span>
+					</div>
+				</div>
+			</div>
+	
+		</div>
+	</nav>
+	
+    <section class="hero-carousel-section">
+	    <div class="container">
+	        <div id="featuredHeroCarousel" class="carousel slide hero-carousel" data-bs-ride="carousel">
+	            
+	            <div class="carousel-indicators">
+	                <button type="button" data-bs-target="#featuredHeroCarousel" data-bs-slide-to="0" class="active" aria-current="true"></button>
+	                <button type="button" data-bs-target="#featuredHeroCarousel" data-bs-slide-to="1"></button>
+	                <button type="button" data-bs-target="#featuredHeroCarousel" data-bs-slide-to="2"></button>
+					<button type="button" data-bs-target="#featuredHeroCarousel" data-bs-slide-to="3"></button>
+					<button type="button" data-bs-target="#featuredHeroCarousel" data-bs-slide-to="4"></button>
+					<button type="button" data-bs-target="#featuredHeroCarousel" data-bs-slide-to="5"></button>
+					<button type="button" data-bs-target="#featuredHeroCarousel" data-bs-slide-to="6"></button>
+	            </div>
+
+	            <div class="carousel-inner">
+	                
+	                <div class="carousel-item active" data-bs-interval="5000">
+	                    <div class="hero-slide-item">
+	                        <div class="hero-slide-content">
+	                            <div class="hero-image-wrapper">
+	                                <img th:src="@{/images/M4a1.jpg}" alt="APEX TACTICAL" class="hero-weapon-img">
+	                            </div>
+	                            <div class="hero-text-wrapper">
+	                                <span class="hero-weapon-badge">Trending Selection</span>
+	                                <h2 class="hero-weapon-name">Apex Tactical M4A1</h2>
+	                                <p class="hero-weapon-specs">5.56x45mm NATO | Precision Performance</p>
+	                                <p class="hero-weapon-desc">Engineered for absolute field reliability. Features a cold hammer-forged monolithic barrel, custom handguards, and an optimized gas system configuration.</p>
+	                                <span class="hero-price-tag">₹1500.00</span>
+	                                <button type="button" class="btn hero-add-cart-btn" data-id="AR-01" data-name="M4 Carbine" data-price="1500.00">
+	                                    <i class="fa-solid fa-cart-plus me-2"></i>Add to Cart
+	                                </button>
+	                            </div>
+	                        </div>
+	                    </div>
+	                </div>
+
+	                <div class="carousel-item" data-bs-interval="5000">
+	                    <div class="hero-slide-item">
+	                        <div class="hero-slide-content">
+	                            <div class="hero-image-wrapper">
+	                                <img th:src="@{/images/Vanguard_338.jpg}" alt="VANGUARD PRECISION" class="hero-weapon-img">
+	                            </div>
+	                            <div class="hero-text-wrapper">
+	                                <span class="hero-weapon-badge">High Demand</span>
+	                                <h2 class="hero-weapon-name">Vanguard .338 Lapua</h2>
+	                                <p class="hero-weapon-specs">.338 Lapua Magnum | Bolt Action</p>
+	                                <p class="hero-weapon-desc">Unmatched extreme range consistency. Features an adjustable match-grade chassis system, skeletonized stock, and crisp single-stage target pull trigger.</p>
+	                                <span class="hero-price-tag">₹2500.00</span>
+	                                <button type="button" class="btn hero-add-cart-btn" data-id="SN-01" data-name="Vanguard.338" data-price="2500.00">
+	                                    <i class="fa-solid fa-cart-plus me-2"></i>Add to Cart
+	                                </button>
+	                            </div>
+	                        </div>
+	                    </div>
+	                </div>
+
+	                <div class="carousel-item" data-bs-interval="5000">
+	                    <div class="hero-slide-item">
+	                        <div class="hero-slide-content">
+	                            <div class="hero-image-wrapper">
+	                                <img th:src="@{/images/Remington 870.jpg}" alt="REMINGTON TACTICAL" class="hero-weapon-img">
+	                            </div>
+	                            <div class="hero-text-wrapper">
+									<span class="hero-weapon-badge">Close Quarters</span>
+									<h2 class="hero-weapon-name">Remington 870 Tactical</h2>
+									<p class="hero-weapon-specs">12 Gauge | Pump-Action</p>
+									<p class="hero-weapon-desc">Ultra-reliable manual twin-action bars prevent binding for seamless cycling. Outfitted with precision XS ghost-ring combat iron sights and an ergonomic cross-bolt safety layout.</p>
+									<span class="hero-price-tag">₹800.00</span>
+	                                <button type="button" class="btn hero-add-cart-btn" data-id="SG-01" data-name="Remington 870" data-price="800.00">
+	                                    <i class="fa-solid fa-cart-plus me-2"></i>Add to Cart
+	                                </button>
+	                            </div>
+	                        </div>
+	                    </div>
+	                </div>
+					
+					<div class="carousel-item" data-bs-interval="5000">
+						<div class="hero-slide-item">
+							<div class="hero-slide-content">
+								<div class="hero-image-wrapper">
+									<img th:src="@{/images/Browning M2HB.jpg}" alt="BROWNING M2HB" class="hero-weapon-img">
+								</div>
+								<div class="hero-text-wrapper">
+									<span class="hero-weapon-badge">Heavy Support</span>
+									<h2 class="hero-weapon-name">Browning M2HB</h2>
+									<p class="hero-weapon-specs">.50 BMG | Short Recoil, Automatic</p>
+									<p class="hero-weapon-desc">Legendary air-cooled, belt-fed heavy machine gun operating on a short-recoil system. Outfitted with dual spade-grip controls, an adjustable mechanical sight radius, and a rapid Quick Change Barrel (QCB) assembly.</p>
+									<span class="hero-price-tag">₹10000.00</span>
+									<button type="button" class="btn hero-add-cart-btn" data-id="MG-01" data-name="Browning M2HB" data-price="10000.00">
+										<i class="fa-solid fa-cart-plus me-2"></i>Add to Cart
+									</button>
+								</div>
+							</div>
+						</div>
+					</div>
+					
+					<div class="carousel-item" data-bs-interval="5000">
+						<div class="hero-slide-item">
+							<div class="hero-slide-content">
+								<div class="hero-image-wrapper">
+									<img th:src="@{/images/Heckler & Koch G36.jpg}" alt="Heckler & Koch MP5A5" class="hero-weapon-img">
+								</div>
+								<div class="hero-text-wrapper">
+									<span class="hero-weapon-badge">Tactical Entry</span>
+									<h2 class="hero-weapon-name">Heckler & Koch MP5A5</h2>
+									<p class="hero-weapon-specs">9x19mm Parabellum | Roller-Delayed Blowback</p>
+									<p class="hero-weapon-desc">World-renowned close-quarters platform featuring a legendary closed-bolt, roller-delayed blowback system for minimal recoil. Outfitted with a 4-position trigger group, adjustable rotary drum sights, and a collapsible stock assembly.</p>
+									<span class="hero-price-tag">₹1000.00</span>
+									<button type="button" class="btn hero-add-cart-btn" data-id="SMG-01" data-name="Heckler & Koch MP5A5" data-price="1000.00">
+										<i class="fa-solid fa-cart-plus me-2"></i>Add to Cart
+									</button>
+								</div>
+							</div>
+						</div>
+					</div>
+					
+					<div class="carousel-item" data-bs-interval="5000">
+						<div class="hero-slide-item">
+							<div class="hero-slide-content">
+								<div class="hero-image-wrapper">
+									<img th:src="@{/images/Desert Eagle.jpg}" alt="Hand Cannon Desert Eagle" class="hero-weapon-img">
+								</div>
+								<div class="hero-text-wrapper">
+									<span class="hero-weapon-badge">Hand Cannon</span>
+									<h2 class="hero-weapon-name">Magnum Research Desert Eagle Mark XIX</h2>
+									<p class="hero-weapon-specs">.50 AE | Gas-Operated, Semi-Automatic</p>
+									<p class="hero-weapon-desc">Iconic large-frame pistol engineered with a unique gas-operated, rotating-bolt mechanism typically found in combat rifles. Outfitted with an integrated Picatinny top rail, an anatomically shaped grip layout, and a massive 6-inch barrel assembly.</p>
+									<span class="hero-price-tag">₹1,917.00</span>
+									<button type="button" class="btn hero-add-cart-btn" data-id="PI-01" data-name="Desert Eagle" data-price="1917.00">
+										<i class="fa-solid fa-cart-plus me-2"></i>Add to Cart
+									</button>
+								</div>
+							</div>
+						</div>
+					</div>
+					
+					<div class="carousel-item" data-bs-interval="5000">
+						<div class="hero-slide-item">
+							<div class="hero-slide-content">
+								<div class="hero-image-wrapper">
+									<img th:src="@{/images/Flash Bang.webp}" alt="CTS 7290 Flash Bang" class="hero-weapon-img">
+								</div>
+								<div class="hero-text-wrapper">
+									<span class="hero-weapon-badge">Tactical Less-Lethal</span>
+									<h2 class="hero-weapon-name">CTS 7290 Flash Bang</h2>
+									<p class="hero-weapon-specs">M201A1 Fuse | Pyrotechnic, Non-Fragmenting</p>
+									<p class="hero-weapon-desc">Standard-setting tactical diversionary device engineered to produce a blinding flash and deafening overpressure wave without bursting. Outfitted with top and bottom gas-venting ports and a heavy-duty reusable steel body.</p>
+									<span class="hero-price-tag">₹200.50</span>
+									<button type="button" class="btn hero-add-cart-btn" data-id="ACC-01" data-name="Flash Bang" data-price="200.50">
+										<i class="fa-solid fa-cart-plus me-2"></i>Add to Cart
+									</button>
+								</div>
+							</div>
+						</div>
+					</div>
+
+	            </div>
+
+	            <button class="carousel-control-prev hero-carousel-control" type="button" data-bs-target="#featuredHeroCarousel" data-bs-slide="prev">
+	                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+	                <span class="visually-hidden">Previous</span>
+	            </button>
+	            <button class="carousel-control-next hero-carousel-control" type="button" data-bs-target="#featuredHeroCarousel" data-bs-slide="next">
+	                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+	                <span class="visually-hidden">Next</span>
+	            </button>
+
+	        </div>
+	    </div>
+	</section>
+	
+	<section class="collection-section">
+		<div class="container">
+	
+			<h3 class="collection-title">Pistols Collection</h3>
+	
+			<div class="product-slider-container">
+				<button type="button" class="slider-arrow-btn arrow-left" id="slideLeftBtn">
+					<i class="fa-solid fa-chevron-left"></i>
+				</button>
+	
+				<div class="product-grid-scroll" id="productSliderTrack">
+	
+					<div class="product-weapon-card">
+						<div class="card-image-box">
+							<div class="badge-container">
+								<span class="weapon-status-badge"><i class="fa-solid fa-circle-check text-warning"></i>
+									Sidearm Spec</span>
+							</div>
+							<img th:src="@{/images/Desert Eagle.jpg}" alt="Desert Eagle" class="card-weapon-img">
+						</div>
+	
+						<div class="card-details-box">
+							<h4 class="card-weapon-name">Desert Eagle Mark XIX</h4>
+							<div class="card-weapon-category">Pistols</div>
+							<p class="card-weapon-desc">The catastrophic titan of hand-held ballistics, weaponizing a gas-operated rotating bolt to
+								harness the monstrous fifty-caliber action and completely pulverize heavy cover with unstoppable, cinematic
+								authority.</p>
+							<div class="card-action-row">
+								<span class="card-price">₹1,917.00</span>
+								<button type="button" class="btn card-add-btn" data-id="PI-01" data-name="Desert Eagle" data-price="1917.00">Add To Cart</button>
+							</div>
+						</div>
+					</div>
+	
+					<div class="product-weapon-card">
+						<div class="card-image-box">
+							<div class="badge-container">
+								<span class="weapon-status-badge"><i class="fa-solid fa-circle-check text-warning"></i>
+									Sidearm Spec</span>
+							</div>
+							<img th:src="@{/images/Glock 17.jpg}" alt="Glock 17" class="card-weapon-img">
+						</div>
+						<div class="card-details-box">
+							<h4 class="card-weapon-name">GLOCK 17</h4>
+							<div class="card-weapon-category">Pistols</div>
+							<p class="card-weapon-desc">The cold, utilitarian king of global tactical duty, fusing an indestructible polymer frame
+								with a legendary striker-fired action to deliver absolute, fail-proof lethality in any theater of war.</p>
+							<div class="card-action-row">
+								<span class="card-price">₹1,790.00</span>
+								<button type="button" class="btn card-add-btn" data-id="PI-02" data-name="GLOCK 17" data-price="1790.00">Add To Cart</button>
+							</div>
+						</div>
+					</div>
+	
+					<div class="product-weapon-card">
+						<div class="card-image-box">
+							<div class="badge-container">
+								<span class="weapon-status-badge"><i class="fa-solid fa-circle-check text-warning"></i>
+									Sidearm Spec</span>
+							</div>
+							<img th:src="@{/images/Colt M1911.jpg}" alt="colt M1911" class="card-weapon-img">
+						</div>
+						<div class="card-details-box">
+							<h4 class="card-weapon-name">COLT M1911</h4>
+							<div class="card-weapon-category">Pistols</div>
+							<p class="card-weapon-desc">The immortal architecture of raw combat stopping power, channeling a crisp single-action
+								trigger to unleash the heavy, slow-moving forty-five ACP payload with over a century of proven battlefield
+								bloodlines.</p>
+							<div class="card-action-row">
+								<span class="card-price">₹2,175.00</span>
+								<button type="button" class="btn card-add-btn" data-id="PI-03" data-name="COLT M1911" data-price="2175.00">Add To Cart</button>
+							</div>
+						</div>
+					</div>
+	
+					<div class="product-weapon-card">
+						<div class="card-image-box">
+							<div class="badge-container">
+								<span class="weapon-status-badge"><i class="fa-solid fa-circle-check text-warning"></i>
+									Sidearm Spec</span>
+							</div>
+							<img th:src="@{/images/FN Five-Seven.webp}" alt="FN Five-Seven" class="card-weapon-img">
+						</div>
+						<div class="card-details-box">
+							<h4 class="card-weapon-name">FN Five-Seven</h4>
+							<div class="card-weapon-category">Pistols</div>
+							<p class="card-weapon-desc">The high-velocity phantom of tactical defense, packing an incredible twenty-round capacity
+								to drive specialized bottlenecked cartridges at near-rifle speeds and puncture modern body armor from an
+								ultra-lightweight frame.</p>
+							<div class="card-action-row">
+								<span class="card-price">₹1,675.00</span>
+								<button type="button" class="btn card-add-btn" data-id="PI-04" data-name="FN Five-Seven" data-price="1675.00">Add To Cart</button>
+							</div>
+						</div>
+					</div>
+	
+					<div class="product-weapon-card">
+						<div class="card-image-box">
+							<div class="badge-container">
+								<span class="weapon-status-badge"><i class="fa-solid fa-circle-check text-warning"></i>
+									Sidearm Spec</span>
+							</div>
+							<img th:src="@{/images/Walther PDP.png}" alt="Walther PDP.png" class="card-weapon-img">
+						</div>
+						<div class="card-details-box">
+							<h4 class="card-weapon-name">WALTHER PDP</h4>
+							<div class="card-weapon-category">Pistols</div>
+							<p class="card-weapon-desc">The masterclass of modern red-dot ergonomics, combining a crisp performance-duty trigger
+								with deep, high-traction slide serrations to achieve instantaneous target acquisition and absolute red-dot
+								alignment.</p>
+							<div class="card-action-row">
+								<span class="card-price">₹1,875.00</span>
+								<button type="button" class="btn card-add-btn" data-id="PI-05" data-name="WALTHER PDP" data-price="1875.00">Add To Cart</button>
+							</div>
+						</div>
+					</div>
+	
+					<div class="product-weapon-card">
+						<div class="card-image-box">
+							<div class="badge-container">
+								<span class="weapon-status-badge"><i class="fa-solid fa-circle-check text-warning"></i>
+									Sidearm Spec</span>
+							</div>
+							<img th:src="@{/images/Beretta 92fs.jpg}" alt="Beretta 92fs" class="card-weapon-img">
+						</div>
+						<div class="card-details-box">
+							<h4 class="card-weapon-name">BERETTA 92 FS</h4>
+							<div class="card-weapon-category">Pistols</div>
+							<p class="card-weapon-desc">The elite vanguard of open-slide ballistics, utilizing a signature cutaway slide and a
+								falling locking block mechanism to guarantee jam-free, match-grade extraction through the most grueling combat
+								conditions on Earth.</p>
+							<div class="card-action-row">
+								<span class="card-price">₹2,850.00</span>
+								<button type="button" class="btn card-add-btn" data-id="PI-06" data-name="BERETTA 92 FS" data-price="2850.00">Add To Cart</button>
+							</div>
+						</div>
+					</div>
+	
+				</div>
+	
+				<button type="button" class="slider-arrow-btn arrow-right" id="slideRightBtn">
+					<i class="fa-solid fa-chevron-right"></i>
+				</button>
+			</div>
+	
+		</div>
+	</section>
+	
+	<footer class="tactical-footer">
+		<div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+			<div>
+				<a href="#" class="footer-link">Privacy Policy</a>
+				<a href="#" class="footer-link">Terms</a>
+				<span class="text-secondary">Copyright © Tactical Supply Co.</span>
+			</div>
+			<div class="d-flex gap-3 fs-5 text-secondary">
+				<i class="fa-brands fa-facebook-f btn-link style-pointer"></i>
+				<i class="fa-brands fa-twitter btn-link style-pointer"></i>
+				<i class="fa-brands fa-instagram btn-link style-pointer"></i>
+				<i class="fa-brands fa-youtube btn-link style-pointer"></i>
+			</div>
+		</div>
+	</footer>
+	
+	<div id="authModalOverlay" class="auth-modal-overlay d-none">
+		<div class="auth-modal-card">
+			<button type="button" class="modal-close-btn" id="closeAuthModalBtn">
+				<i class="fa-solid fa-xmark"></i>
+			</button>
+	
+			<div class="text-center mb-4">
+				<i class="fa-solid fa-skull text-warning fs-1 mb-2"></i>
+				<h3 class="auth-title" id="modalFormTitle">OPERATOR ACCESS</h3>
+				<p class="text-secondary small">Login or register to add items to your tactical crate</p>
+			</div>
+	
+			<form id="modalLoginForm" th:action="@{/Gun_Armory/login}" method="POST">
+				<div class="mb-3">
+					<label class="form-label text-secondary small fw-bold">ACCESS PASSCODE</label>
+					<input type="password" name="password" class="form-control form-control-tactical" required>
+				</div>
+				<div class="mb-3">
+					<label class="form-label text-secondary small fw-bold">EMAIL</label>
+					<input type="email" name="email" class="form-control form-control-tactical" required>
+				</div>
+	
+				<div id="modalLoginError" class="auth-error-msg d-none"></div>
+	
+				<button type="submit" class="btn btn-tactical w-100 py-2 mt-2">AUTHORIZE ACCESS</button>
+				<p class="text-center small text-secondary mt-3 mb-0">
+					New operator? <span class="toggle-link" id="modalSwitchToSignup">Create an account</span>
+				</p>
+			</form>
+	
+			<form id="modalSignupForm" th:action="@{/Gun_Armory/signup}" method="POST" class="d-none">
+				<div class="mb-3">
+					<label class="form-label text-secondary small fw-bold">FULL NAME</label>
+					<input type="text" name="fullName" class="form-control form-control-tactical" required>
+				</div>
+				<div class="mb-3">
+					<label class="form-label text-secondary small fw-bold">EMAIL</label>
+					<input type="email" name="email" class="form-control form-control-tactical" required>
+				</div>
+				<div class="mb-3">
+					<label class="form-label text-secondary small fw-bold">CREATE PASSCODE</label>
+					<input type="password" name="password" id="modalSignupPassword"
+						class="form-control form-control-tactical" required>
+					<div class="text-secondary small mt-1" style="font-size: 0.75rem; opacity: 0.7;">
+						Min. 8 characters with upper, lower, number, & special characters.
+					</div>
+				</div>
+	
+				<div id="modalSignupError" class="auth-error-msg d-none"></div>
+	
+				<button type="submit" class="btn btn-tactical w-100 py-2 mt-2">REGISTER OPERATOR</button>
+				<p class="text-center small text-secondary mt-3 mb-0">
+					Already registered? <span class="toggle-link" id="modalSwitchToLogin">Sign back in</span>
+				</p>
+			</form>
+		</div>
+	</div>
+	
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+	
+	<script>
+		if (typeof bootstrap === 'undefined') {
+			console.warn("Bootstrap CDN was blocked by browser shields. Creating safety fallback object.");
+			window.bootstrap = {
+				Carousel: function () {
+					return {prev: function () { }, next: function () { }, to: function () { }};
+				}
+			};
+		}
+	</script>
+	
+	<!-- Razorpay Checkout SDK -->
+	<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+	
+	<!-- Your Application JavaScript -->
+	<script th:src="@{/js/index.js}"></script>
+	</body>
+	</html>				

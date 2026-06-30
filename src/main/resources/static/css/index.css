@@ -1,0 +1,837 @@
+:root {
+    --bg-dark-gray: #1a1c1e;
+    --bg-card-dark: #22252a;
+    --accent-yellow: #ffc107;
+    --text-light: #e3e6e8;
+    --text-muted: #8a8f98;
+}
+
+body {
+    background-color: var(--bg-dark-gray);
+    color: var(--text-light);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* ------- Navigation Bar CSS --------------------------------*/
+.tactical-navbar {
+    background-color: #121416;
+    border-bottom: 2px solid #2a2e33;
+    padding: 0.75rem 2rem;
+}
+
+.brand-logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.brand-logo-icon {
+    color: var(--text-light);
+    font-size: 1.8rem;
+}
+
+.brand-text {
+    color: var(--text-light);
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    line-height: 1.1;
+}
+
+.brand-subtext {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    display: block;
+    letter-spacing: 2px;
+}
+
+.nav-category-link {
+    color: var(--text-muted) !important;
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+    text-transform: uppercase;
+    padding: 0.5rem 0.75rem !important;
+}
+
+.nav-category-link:hover, 
+.nav-category-link.active {
+    color: var(--accent-yellow) !important;
+}
+
+.search-box-container {
+    position: relative;
+    max-width: 250px;
+    width: 100%;
+}
+
+.search-input {
+    background-color: #22252a;
+    border: 1px solid #343a40;
+    color: var(--text-light);
+    font-size: 0.85rem;
+    border-radius: 4px;
+    padding: 0.4rem 2.5rem 0.4rem 0.75rem;
+    width: 100%;
+}
+
+.search-input:focus {
+    background-color: #2a2e33;
+    border-color: var(--accent-yellow);
+    color: var(--text-light);
+    box-shadow: none;
+    outline: none;
+}
+
+.search-icon-btn {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.search-icon-btn:hover {
+    color: var(--accent-yellow);
+}
+
+.cart-btn-container {
+    position: relative;
+    background-color: var(--accent-yellow);
+    color: #000;
+    border: none;
+    padding: 0.5rem 1rem;
+    font-weight: 700;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.2s ease;
+}
+
+.cart-btn-container:hover {
+    background-color: #e0a800;
+}
+
+.cart-badge {
+    background-color: #000;
+    color: #fff;
+    font-size: 0.75rem;
+    padding: 2px 6px;
+    border-radius: 50%;
+}
+
+/*------------- Hero Carousel CSS ------------------*/
+.hero-carousel-section {
+    padding: 2.5rem 0;
+    background-color: #1a1c1e;
+}
+
+.hero-carousel {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.hero-slide-item {
+    background: linear-gradient(135deg, #1f2226 0%, #121416 100%);
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    padding: 3rem;
+}
+
+.hero-slide-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 2rem;
+}
+
+.hero-image-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-weapon-img {
+    max-width: 100%;
+    max-height: 320px;
+    object-fit: contain;
+    filter: drop-shadow(0 15px 20px rgba(0,0,0,0.6));
+    transition: transform 0.4s ease;
+}
+
+.hero-slide-item:hover .hero-weapon-img {
+    transform: scale(1.03);
+}
+
+.hero-text-wrapper {
+    flex: 1;
+    text-align: left;
+}
+
+.hero-weapon-badge {
+    color: var(--accent-yellow);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.hero-weapon-name {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.hero-weapon-specs {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #2a2e33;
+    padding-bottom: 0.5rem;
+}
+
+.hero-weapon-desc {
+    color: #b3b8c0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+.hero-price-tag {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 1.5rem;
+    display: block;
+}
+
+.hero-add-cart-btn {
+    background-color: var(--accent-yellow);
+    color: #000000;
+    font-weight: 700;
+    border: none;
+    padding: 0.75rem 2rem;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.hero-add-cart-btn:hover {
+    background-color: #e0a800;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 193, 7, 0.3);
+}
+
+.hero-carousel .carousel-indicators [data-bs-target] {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--text-muted);
+}
+
+.hero-carousel .carousel-indicators .active {
+    background-color: var(--accent-yellow);
+}
+
+.hero-carousel-control {
+    width: 5%;
+    opacity: 0.3;
+    transition: opacity 0.2s ease;
+}
+
+.hero-carousel-control:hover {
+    opacity: 1;
+}
+
+@media (max-width: 991px) {
+    .hero-slide-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    .hero-text-wrapper {
+        text-align: center;
+    }
+    .hero-weapon-name {
+        font-size: 2rem;
+    }
+    .hero-weapon-img {
+        max-height: 220px;
+    }
+}
+
+/*------------- Product Collection Section CSS ------------------*/
+.collection-section {
+    padding: 3rem 0;
+    background-color: #1a1c1e;
+}
+
+.collection-title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #ffffff;
+    margin-bottom: 2rem;
+}
+
+/* Slider Track Wrapper */
+.product-slider-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.product-grid-scroll {
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 0.5rem 0.25rem 1.5rem 0.25rem;
+    width: 100%;
+}
+
+/* Hide native scrollbar for a clean UI */
+.product-grid-scroll::-webkit-scrollbar {
+    display: none;
+}
+.product-grid-scroll {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+
+/* Individual Card Styling */
+.product-weapon-card {
+    background-color: #121416;
+    border: 1px solid #2a2e33;
+    border-radius: 6px;
+    min-width: 280px;
+    max-width: 280px;
+    flex: 0 0 auto;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.product-weapon-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-yellow);
+}
+
+/* Card Image Area */
+.card-image-box {
+    background: linear-gradient(180deg, #1f2226 0%, #121416 100%);
+    padding: 1.5rem;
+    height: 210px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.card-weapon-img {
+    max-width: 100%;
+    max-height: 120px;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 12px rgba(0,0,0,0.5));
+}
+
+/* Badges */
+.badge-container {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.weapon-status-badge {
+    background-color: rgba(34, 37, 42, 0.85);
+    border: 1px solid #343a40;
+    color: var(--text-light);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.weapon-status-badge idx {
+    color: var(--accent-yellow);
+}
+
+/* Card Content Area */
+.card-details-box {
+    padding: 1.25rem;
+}
+
+.card-weapon-name {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-transform: uppercase;
+    margin-bottom: 0.25rem;
+    letter-spacing: 0.5px;
+}
+
+.card-weapon-category {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+}
+
+.card-weapon-desc {
+    color: #8a8f98;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    margin-bottom: 1.25rem;
+}
+
+/* Footer elements of card */
+.card-action-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.card-price {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.card-add-btn {
+    background-color: var(--accent-yellow);
+    color: #000000;
+    font-weight: 700;
+    font-size: 0.75rem;
+    border: none;
+    padding: 0.5rem 0.85rem;
+    text-transform: uppercase;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+.card-add-btn:hover {
+    background-color: #e0a800;
+}
+
+/* Slider Controls (Chevron Buttons) */
+.slider-arrow-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(18, 20, 22, 0.85);
+    border: 1px solid #2a2e33;
+    color: #ffffff;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.2s ease;
+}
+
+.slider-arrow-btn:hover {
+    background-color: var(--accent-yellow);
+    color: #000000;
+    border-color: var(--accent-yellow);
+}
+
+.arrow-left {
+    left: -20px;
+}
+
+.arrow-right {
+    right: -20px;
+}
+
+/* Sticky Footer styling */
+.tactical-footer {
+    background-color: #121416;
+    border-top: 1px solid #2a2e33;
+    padding: 1.5rem 0;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+.footer-link {
+    color: var(--text-muted);
+    text-decoration: none;
+    margin-right: 15px;
+}
+
+.footer-link:hover {
+    color: var(--accent-yellow);
+}
+
+/* --- Tactical Authentication Modal System --- */
+.auth-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(11, 15, 18, 0.75); /* Dark semi-transparent layer */
+    backdrop-filter: blur(8px); /* CRITICAL: Blurs the store background elements */
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 2000; /* Stays securely on top of everything, including sticky navbar */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.auth-modal-card {
+    background-color: #11171a;
+    border: 1px solid #232e33;
+    border-radius: 6px;
+    width: 100%;
+    max-width: 420px;
+    padding: 30px;
+    position: relative;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.7);
+}
+
+.modal-close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: transparent;
+    border: none;
+    color: #5c707a;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.modal-close-btn:hover {
+    color: #ffc107;
+}
+
+.auth-title {
+    font-family: 'Impact', 'Arial Black', sans-serif;
+    letter-spacing: 1px;
+}
+
+.form-control-tactical {
+    background-color: #172024;
+    border: 1px solid #2d3d45;
+    color: #fff;
+}
+
+.form-control-tactical:focus {
+    background-color: #1c282e;
+    border-color: #ffc107;
+    color: #fff;
+    box-shadow: none;
+}
+
+.btn-tactical {
+    background-color: #ffc107;
+    color: #000;
+    font-weight: 700;
+    border: none;
+}
+
+.btn-tactical:hover {
+    background-color: #e0a800;
+}
+
+.toggle-link {
+    color: #ffc107;
+    cursor: pointer;
+}
+.toggle-link:hover {
+    text-decoration: underline;
+}
+
+/* Tactical Error Message styling */
+.auth-error-msg {
+    color: #ff4a4a;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-align: center;
+}
+
+/* Shake Animation Class */
+.shake-error {
+    animation: tacticalAlertShake 0.4s ease-in-out;
+}
+
+@keyframes tacticalAlertShake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
+}
+
+/* --- Tactical Operator Profile Circle Avatar --- */
+.operator-avatar-circle {
+    width: 65px;
+    height: 45px;
+    background: linear-gradient(135deg, #ffc107, #ff9800); /* Premium warning theme color */
+    color: #111111; /* Dark midnight contrast text color */
+    font-weight: 800;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+    border-radius: 50%; /* Perfect circular shape radius */
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 10px rgba(255, 193, 7, 0.4);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    user-select: none;
+}
+
+.operator-avatar-circle:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 15px rgba(255, 193, 7, 0.7);
+    border-color: #ffc107;
+}
+
+/* --- Floating Tactical Dropdown Window Layout --- */
+.tactical-cart-dropdown {
+    position: absolute;
+    top: 55px;
+    right: 0;
+    width: 360px;
+    background-color: #121212;
+    border: 1px solid #262626;
+    border-radius: 4px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+    z-index: 1100;
+    padding: 15px;
+}
+
+.dropdown-header-title {
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #666666;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #262626;
+    padding-bottom: 6px;
+}
+
+.dropdown-items-scroll {
+    max-height: 240px;
+    overflow-y: auto;
+    margin-bottom: 12px;
+}
+
+/* Individual Item Row Formatting */
+.cart-dropdown-item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #1a1a1a;
+}
+
+.item-meta-info h5 {
+    color: #ffffff;
+    font-size: 0.9rem;
+    margin: 0 0 2px 0;
+    font-weight: 600;
+}
+
+.item-meta-info p {
+    color: #888888;
+    font-size: 0.75rem;
+    margin: 0;
+}
+
+/* Delete Button styling */
+.btn-item-delete {
+    background: transparent;
+    border: none;
+    color: #555555;
+    transition: color 0.2s ease;
+    padding: 5px;
+}
+.btn-item-delete:hover {
+    color: #dc3545; /* Vibrant matte red on hover */
+}
+
+.dropdown-summary-row {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: #ffffff;
+    padding: 10px 0;
+    border-top: 1px solid #262626;
+    margin-bottom: 15px;
+}
+
+/* Action Stacking Buttons */
+.dropdown-actions-stack {
+    display: flex;
+    flex-column-gap: 8px;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.btn-dropdown-action {
+    width: 100%;
+    font-weight: 800;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+    padding: 10px;
+    border-radius: 3px;
+    transition: all 0.2s ease;
+}
+
+.btn-checkout {
+    background-color: #ffc107;
+    color: #111111;
+    border: none;
+}
+.btn-checkout:hover {
+    background-color: #e0a800;
+}
+
+.btn-clear-crate {
+    background: transparent;
+    color: #888888;
+    border: 1px solid #262626;
+}
+.btn-clear-crate:hover {
+    color: #dc3545;
+    border-color: #dc3545;
+}
+
+.btn-operator-logout {
+    background: transparent;
+    color: #888888;
+    border: 1px solid #262626;
+}
+.btn-operator-logout:hover {
+    color: #ffffff;
+    border-color: #ffffff;
+    background-color: #1a1a1a;
+}
+
+/* Custom Scrollbar utility */
+.dropdown-items-scroll::-webkit-scrollbar {
+    width: 4px;
+}
+.dropdown-items-scroll::-webkit-scrollbar-thumb {
+    background-color: #262626;
+    border-radius: 2px;
+}
+
+/* ==========================================
+   PAYMENT SUCCESS PAGE STYLES (TACTICAL THEME)
+   ========================================== */
+
+.success-body {
+    background: linear-gradient(rgba(18, 18, 18, 0.85), rgba(18, 18, 18, 0.95)), 
+                url('/Gun_Armory/images/armory-bg.jpg') no-repeat center center fixed;
+    background-size: cover;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #ffffff;
+}
+
+/* Center Card Container */
+.success-card {
+    background-color: #1a1a1a;
+    border: 2px solid #FFC107;
+    border-radius: 12px;
+    box-shadow: 0 0 30px rgba(255, 193, 7, 0.15);
+    max-width: 550px;
+    width: 100%;
+    padding: 2.5rem;
+}
+
+/* Operational Data Table Setup */
+.receipt-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 12px;
+}
+
+.receipt-table td {
+    padding: 4px 0;
+    vertical-align: middle;
+}
+
+.label-column {
+    color: #a0a0a0;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    width: 40%;
+}
+
+.value-column {
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: #ffffff;
+}
+
+/* Success Validation Indicator */
+.status-badge {
+    background-color: rgba(40, 167, 69, 0.2);
+    color: #28a745;
+    border: 1px solid #28a745;
+    padding: 2px 10px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    display: inline-block;
+}
+
+/* Tactical Yellow Button Accent */
+.btn-tactical {
+    background-color: #FFC107;
+    color: #121212;
+    font-weight: 700;
+    letter-spacing: 2px;
+    border: none;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: block;
+}
+
+.btn-tactical:hover {
+    background-color: #ffca2c;
+    box-shadow: 0 0 15px rgba(255, 193, 7, 0.4);
+    color: #121212;
+    transform: translateY(-1px);
+}

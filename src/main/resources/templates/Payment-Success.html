@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaction Secured - Tactical Supply Co.</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/index.css}">
+</head>
+<body class="success-body d-flex align-items-center justify-content-center vh-100 p-3">
+
+    <div class="success-card text-center">
+        <div class="mb-4">
+            <i class="fa-solid fa-circle-check text-warning" style="font-size: 4.5rem;"></i>
+        </div>
+        
+        <h2 class="fw-bold mb-1" style="color: #FFC107; letter-spacing: 1px;">✅ PAYMENT SUCCESSFUL</h2>
+        <p class="text-secondary small mb-4">Thank You For Your Purchase</p>
+        
+        <hr style="border-top: 1px dashed #333;" class="my-3">
+
+        <table class="receipt-table my-4">
+            <tr>
+                <td class="label-column text-start">Transaction ID</td>
+                <td class="value-column text-end text-warning" th:text="${paymentId}">pay_T7N8pNTLCnVLeZ</td>
+            </tr>
+            <tr>
+                <td class="label-column text-start">Order ID</td>
+                <td class="value-column text-end" th:text="${orderId}">order_T7N8pNX82Hdl1z</td>
+            </tr>
+            <tr>
+                <td class="label-column text-start">Payment Status</td>
+                <td class="value-column text-end">
+                    <span class="status-badge">SUCCESS</span>
+                </td>
+            </tr>
+            <tr>
+                <td class="label-column text-start">Amount Paid</td>
+                <td class="value-column text-end text-white fw-bold" th:text="'₹ ' + ${amount}">₹ 1,25,650.00</td>
+            </tr>
+            <tr>
+                <td class="label-column text-start">Payment Date</td>
+                <td class="value-column text-end" th:text="${paymentDate}">29 June 2026</td>
+            </tr>
+        </table>
+
+        <hr style="border-top: 1px dashed #333;" class="my-3">
+
+        <div class="mt-4 pt-2">
+            <a th:href="@{/Gun_Armory}" class="btn btn-tactical w-100 py-2.5">
+                [ Continue Shopping ]
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>
